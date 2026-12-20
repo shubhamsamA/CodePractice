@@ -14,8 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CodePractice - Learn React & JavaScript",
-  description: "Interactive platform to practice React and JavaScript with live preview, tests, and custom questions",
+  title: "CodePractice | React, JavaScript & LLD Practice",
+  description: "Interactive platform to practice React, JavaScript, and low-level design (LLD) with live previews, tests, and custom questions",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
