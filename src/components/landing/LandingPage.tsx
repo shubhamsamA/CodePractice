@@ -69,61 +69,61 @@ export function LandingPage() {
         </nav>
       </header>
 
-      <section className="relative isolate overflow-hidden">
+      <section className="relative isolate overflow-hidden bg-[#050505] text-white">
         <svg className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-40" aria-hidden="true">
           <defs>
             <pattern id="landing-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-              <path d="M48 0H0V48" fill="none" stroke="currentColor" strokeOpacity="0.08" />
+              <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" strokeOpacity="0.06" />
             </pattern>
             <radialGradient id="landing-glow">
-              <stop offset="0%" stopColor="currentColor" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FACC15" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
             </radialGradient>
           </defs>
           <rect width="100%" height="100%" fill="url(#landing-grid)" />
-          <circle cx="78%" cy="34%" r="420" fill="url(#landing-glow)" className="text-primary" />
+          <circle cx="78%" cy="34%" r="420" fill="url(#landing-glow)" />
         </svg>
-        <div className="pointer-events-none absolute -right-32 top-12 -z-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 top-12 -z-10 h-96 w-96 rounded-full bg-yellow-400/10 blur-3xl" />
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:py-24">
           <div className="relative z-10">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-2 text-xs font-medium text-primary">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-yellow-300/30 bg-yellow-300/10 px-3.5 py-2 text-xs font-medium text-yellow-300">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               A hands-on space for frontend developers
             </div>
-            <h1 className="max-w-2xl text-5xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-2xl text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl">
               Learn frontend
-              <span className="mt-2 block bg-gradient-to-r from-primary via-violet-400 to-sky-400 bg-clip-text text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-yellow-300 via-yellow-100 to-white bg-clip-text text-transparent">
                 by building it.
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
               Practice JavaScript and React with real challenges, instant previews, and useful tests.
               Start right away—no account or setup required.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/questions"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary/90"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-yellow-400 px-5 text-sm font-semibold text-black shadow-lg shadow-yellow-400/20 transition hover:-translate-y-0.5 hover:bg-yellow-300"
               >
                 Explore challenges <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/random-practice"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-background/60 px-5 text-sm font-medium transition hover:border-primary/40 hover:bg-card"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-black/40 px-5 text-sm font-medium text-white transition hover:border-yellow-300/60 hover:bg-white/5"
               >
                 Try a random build <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <Link
               href="/create"
-              className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="mt-4 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-yellow-300"
             >
               Or create your own question <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-emerald-400" /> Free guest practice</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-emerald-400" /> React + JavaScript</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-emerald-400" /> Instant feedback</span>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/60">
+              <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-yellow-300" /> Free guest practice</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-yellow-300" /> React + JavaScript</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-yellow-300" /> Instant feedback</span>
             </div>
           </div>
 
@@ -272,7 +272,7 @@ export function LandingPage() {
 function HeroIllustration() {
   return (
     <div className="relative mx-auto w-full max-w-[660px]">
-      <div className="pointer-events-none absolute inset-8 rounded-full bg-primary/20 blur-3xl" />
+      <div className="pointer-events-none absolute inset-8 rounded-full bg-yellow-400/20 blur-3xl" />
       <svg
         viewBox="0 0 640 480"
         className="relative h-auto w-full drop-shadow-[0_32px_80px_rgba(0,0,0,0.5)]"
@@ -281,71 +281,71 @@ function HeroIllustration() {
       >
         <defs>
           <linearGradient id="editor-shell" x1="30" y1="20" x2="610" y2="460" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#172033" />
-            <stop offset="1" stopColor="#0B1020" />
+            <stop stopColor="#111111" />
+            <stop offset="1" stopColor="#050505" />
           </linearGradient>
           <linearGradient id="preview-visual" x1="430" y1="190" x2="575" y2="340" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#7C5CFC" />
-            <stop offset="1" stopColor="#38BDF8" />
+            <stop stopColor="#FACC15" />
+            <stop offset="1" stopColor="#FDE047" />
           </linearGradient>
           <pattern id="editor-dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" fill="#94A3B8" fillOpacity=".15" />
+            <circle cx="1" cy="1" r="1" fill="#FFFFFF" fillOpacity=".1" />
           </pattern>
         </defs>
 
-        <rect x="16" y="16" width="608" height="448" rx="28" fill="url(#editor-shell)" stroke="#94A3B8" strokeOpacity=".22" />
+        <rect x="16" y="16" width="608" height="448" rx="28" fill="url(#editor-shell)" stroke="#FFFFFF" strokeOpacity=".2" />
         <rect x="17" y="17" width="606" height="447" rx="28" fill="url(#editor-dots)" />
-        <path d="M17 76H623" stroke="#94A3B8" strokeOpacity=".18" />
-        <circle cx="43" cy="47" r="5" fill="#FB7185" />
-        <circle cx="62" cy="47" r="5" fill="#FBBF24" />
-        <circle cx="81" cy="47" r="5" fill="#34D399" />
-        <text x="109" y="51" fill="#CBD5E1" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">counter.jsx</text>
-        <rect x="535" y="34" width="60" height="26" rx="13" fill="#7C5CFC" fillOpacity=".16" />
-        <text x="550" y="51" fill="#C4B5FD" fontFamily="ui-sans-serif, system-ui" fontSize="10" fontWeight="600">REACT</text>
+        <path d="M17 76H623" stroke="#FFFFFF" strokeOpacity=".16" />
+        <circle cx="43" cy="47" r="5" fill="#FFFFFF" />
+        <circle cx="62" cy="47" r="5" fill="#FACC15" />
+        <circle cx="81" cy="47" r="5" fill="#FFFFFF" />
+        <text x="109" y="51" fill="#FFFFFF" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">counter.jsx</text>
+        <rect x="535" y="34" width="60" height="26" rx="13" fill="#FACC15" fillOpacity=".18" />
+        <text x="550" y="51" fill="#FDE047" fontFamily="ui-sans-serif, system-ui" fontSize="10" fontWeight="600">REACT</text>
 
-        <rect x="35" y="96" width="350" height="342" rx="18" fill="#0B1220" stroke="#94A3B8" strokeOpacity=".16" />
-        <text x="56" y="127" fill="#94A3B8" fontFamily="ui-sans-serif, system-ui" fontSize="11">App.jsx</text>
-        <path d="M55 141H365" stroke="#94A3B8" strokeOpacity=".12" />
-        <text x="55" y="175" fill="#64748B" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">01</text>
-        <text x="82" y="175" fill="#C4B5FD" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">function Counter() {'{'}</text>
-        <text x="55" y="207" fill="#64748B" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">02</text>
-        <text x="82" y="207" fill="#7DD3FC" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">const [count, setCount]</text>
-        <text x="99" y="231" fill="#E2E8F0" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">= useState(0);</text>
-        <text x="55" y="267" fill="#64748B" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">03</text>
-        <text x="82" y="267" fill="#C4B5FD" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">return (</text>
-        <rect x="75" y="282" width="286" height="32" rx="7" fill="#7C5CFC" fillOpacity=".1" />
-        <text x="98" y="302" fill="#7DD3FC" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">&lt;button onClick=&#123;...&#125;&gt;</text>
-        <text x="114" y="337" fill="#A78BFA" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">Count: &#123;count&#125;</text>
-        <text x="98" y="361" fill="#7DD3FC" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">&lt;/button&gt;</text>
-        <text x="82" y="385" fill="#C4B5FD" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">);</text>
-        <text x="55" y="411" fill="#E2E8F0" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">{'}'}</text>
+        <rect x="35" y="96" width="350" height="342" rx="18" fill="#080808" stroke="#FFFFFF" strokeOpacity=".14" />
+        <text x="56" y="127" fill="#FFFFFF" fillOpacity=".65" fontFamily="ui-sans-serif, system-ui" fontSize="11">App.jsx</text>
+        <path d="M55 141H365" stroke="#FFFFFF" strokeOpacity=".1" />
+        <text x="55" y="175" fill="#FFFFFF" fillOpacity=".35" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">01</text>
+        <text x="82" y="175" fill="#FDE047" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">function Counter() {'{'}</text>
+        <text x="55" y="207" fill="#FFFFFF" fillOpacity=".35" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">02</text>
+        <text x="82" y="207" fill="#FFFFFF" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">const [count, setCount]</text>
+        <text x="99" y="231" fill="#FFFFFF" fillOpacity=".8" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">= useState(0);</text>
+        <text x="55" y="267" fill="#FFFFFF" fillOpacity=".35" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">03</text>
+        <text x="82" y="267" fill="#FDE047" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">return (</text>
+        <rect x="75" y="282" width="286" height="32" rx="7" fill="#FACC15" fillOpacity=".12" />
+        <text x="98" y="302" fill="#FFFFFF" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">&lt;button onClick=&#123;...&#125;&gt;</text>
+        <text x="114" y="337" fill="#FDE047" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">Count: &#123;count&#125;</text>
+        <text x="98" y="361" fill="#FFFFFF" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11">&lt;/button&gt;</text>
+        <text x="82" y="385" fill="#FDE047" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">);</text>
+        <text x="55" y="411" fill="#FFFFFF" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="12">{'}'}</text>
 
-        <rect x="402" y="96" width="203" height="342" rx="18" fill="#101827" stroke="#94A3B8" strokeOpacity=".16" />
-        <text x="421" y="127" fill="#CBD5E1" fontFamily="ui-sans-serif, system-ui" fontSize="11" fontWeight="600">Live preview</text>
-        <circle cx="579" cy="123" r="4" fill="#34D399" />
-        <path d="M421 141H586" stroke="#94A3B8" strokeOpacity=".12" />
-        <rect x="419" y="160" width="169" height="220" rx="15" fill="#F8FAFC" />
-        <circle cx="503" cy="207" r="27" fill="url(#preview-visual)" fillOpacity=".16" />
-        <path d="M491 207H515M503 195V219" stroke="#7C5CFC" strokeWidth="2" strokeLinecap="round" />
-        <text x="454" y="260" fill="#111827" fontFamily="ui-sans-serif, system-ui" fontSize="14" fontWeight="700">Counter</text>
-        <text x="452" y="281" fill="#64748B" fontFamily="ui-sans-serif, system-ui" fontSize="9">Click to update state</text>
+        <rect x="402" y="96" width="203" height="342" rx="18" fill="#0A0A0A" stroke="#FFFFFF" strokeOpacity=".14" />
+        <text x="421" y="127" fill="#FFFFFF" fontFamily="ui-sans-serif, system-ui" fontSize="11" fontWeight="600">Live preview</text>
+        <circle cx="579" cy="123" r="4" fill="#FACC15" />
+        <path d="M421 141H586" stroke="#FFFFFF" strokeOpacity=".1" />
+        <rect x="419" y="160" width="169" height="220" rx="15" fill="#FFFFFF" />
+        <circle cx="503" cy="207" r="27" fill="url(#preview-visual)" fillOpacity=".2" />
+        <path d="M491 207H515M503 195V219" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
+        <text x="454" y="260" fill="#111111" fontFamily="ui-sans-serif, system-ui" fontSize="14" fontWeight="700">Counter</text>
+        <text x="452" y="281" fill="#555555" fontFamily="ui-sans-serif, system-ui" fontSize="9">Click to update state</text>
         <rect x="448" y="303" width="111" height="42" rx="12" fill="url(#preview-visual)" />
-        <text x="471" y="329" fill="#FFFFFF" fontFamily="ui-sans-serif, system-ui" fontSize="12" fontWeight="600">Count: 3</text>
-        <text x="421" y="408" fill="#94A3B8" fontFamily="ui-sans-serif, system-ui" fontSize="9">Updates as you code</text>
+        <text x="471" y="329" fill="#111111" fontFamily="ui-sans-serif, system-ui" fontSize="12" fontWeight="700">Count: 3</text>
+        <text x="421" y="408" fill="#FFFFFF" fillOpacity=".55" fontFamily="ui-sans-serif, system-ui" fontSize="9">Updates as you code</text>
       </svg>
 
       <div className="absolute -left-2 top-1/4 hidden items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-2 text-xs font-medium shadow-xl backdrop-blur sm:flex">
-        <Terminal className="h-4 w-4 text-primary" aria-hidden="true" />
+        <Terminal className="h-4 w-4 text-yellow-300" aria-hidden="true" />
         App.jsx
       </div>
       <div className="absolute -bottom-4 right-3 flex items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-2 text-xs font-medium shadow-xl backdrop-blur sm:right-6">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400/15 text-yellow-300">
           <Check className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         Tests passing
       </div>
       <div className="absolute -right-2 top-10 hidden items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-2 text-xs font-medium shadow-xl backdrop-blur sm:flex">
-        <Play className="h-3.5 w-3.5 fill-current text-primary" aria-hidden="true" />
+        <Play className="h-3.5 w-3.5 fill-current text-yellow-300" aria-hidden="true" />
         Run preview
       </div>
     </div>
