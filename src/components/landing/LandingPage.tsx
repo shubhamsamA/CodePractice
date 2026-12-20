@@ -86,17 +86,13 @@ export function LandingPage() {
         <div className="pointer-events-none absolute -right-32 top-12 -z-10 h-96 w-96 rounded-full bg-yellow-400/10 blur-3xl" />
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:py-24">
           <div className="relative z-10">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-yellow-300/30 bg-yellow-300/10 px-3.5 py-2 text-xs font-medium text-yellow-300">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              A hands-on space for frontend developers
-            </div>
-            <h1 className="max-w-2xl text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-2xl text-5xl font-bold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
               Learn frontend
-              <span className="mt-2 block bg-gradient-to-r from-yellow-300 via-yellow-100 to-white bg-clip-text text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-yellow-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 by building it.
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-xl border-l-2 border-yellow-400/70 pl-4 text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
               Practice JavaScript and React with real challenges, instant previews, and useful tests.
               Start right away—no account or setup required.
             </p>
