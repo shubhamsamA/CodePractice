@@ -999,42 +999,65 @@ export function QuestionDetail({ question }: QuestionDetailProps) {
       </div>
 
       {/* View Mode Controls */}
-      <div className="flex items-center justify-between px-4 py-2 border-t border-border bg-muted/30">
-        <div className="flex items-center gap-1 bg-muted p-1 rounded-lg border border-border">
-          <Button
-            variant={viewMode === 'editor' ? 'primary' : 'ghost'}
-            size="icon"
+      <div className="flex min-h-[72px] items-center justify-center border-t border-white/10 bg-[#0a0a0a] px-4 py-3 sm:justify-between">
+        <div role="group" aria-label="Workspace layout" className="inline-flex items-center gap-1.5 rounded-2xl border border-white/10 bg-[#171717] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_24px_rgba(0,0,0,0.2)]">
+          <button
+            type="button"
+            aria-label="Editor only"
+            aria-pressed={viewMode === 'editor'}
             onClick={() => setViewMode('editor')}
             title="Editor Only"
+            className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] ${
+              viewMode === 'editor'
+                ? 'bg-yellow-400 text-black shadow-md shadow-yellow-400/20'
+                : 'text-white/55 hover:bg-white/5 hover:text-white'
+            }`}
           >
-            <Code className="h-4 w-4" />
-          </Button>
-          <Button
-            variant={viewMode === 'split' ? 'primary' : 'ghost'}
-            size="icon"
+            <Code className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Split view"
+            aria-pressed={viewMode === 'split'}
             onClick={() => setViewMode('split')}
             title="Split View"
+            className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] ${
+              viewMode === 'split'
+                ? 'bg-yellow-400 text-black shadow-md shadow-yellow-400/20'
+                : 'text-white/55 hover:bg-white/5 hover:text-white'
+            }`}
           >
-            <div className="h-4 w-4 relative">
-              <div className="absolute left-0 top-0 bottom-0 w-1/2 border-r border-current" />
-              <div className="absolute right-0 top-0 bottom-0 w-1/2" />
+            <div className="grid h-4 w-4 grid-cols-2 overflow-hidden rounded-[3px] border border-current" aria-hidden="true">
+              <span className="border-r border-current" />
+              <span />
             </div>
-          </Button>
-          <Button
-            variant={viewMode === 'preview' ? 'primary' : 'ghost'}
-            size="icon"
+          </button>
+          <span className="mx-1 h-7 w-px bg-white/10" aria-hidden="true" />
+          <button
+            type="button"
+            aria-label="Preview only"
+            aria-pressed={viewMode === 'preview'}
             onClick={() => setViewMode('preview')}
             title="Preview Only"
+            className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] ${
+              viewMode === 'preview'
+                ? 'bg-yellow-400 text-black shadow-md shadow-yellow-400/20'
+                : 'text-white/55 hover:bg-white/5 hover:text-white'
+            }`}
           >
-            <Maximize2 className="h-4 w-4" />
-          </Button>
+            <Maximize2 className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
         
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          {isDesignQuestion && <span>{['javascript', 'typescript', 'python', 'cpp'].includes(editorState.language) ? 'Runnable' : 'Editor only'}</span>}
-          <span>Line: {editorState.code.split('\n').length}</span>
-          <span>•</span>
-          <span>{editorState.language}</span>
+        <div className="hidden items-center gap-3 text-xs text-muted-foreground sm:flex">
+          {isDesignQuestion && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 px-2.5 py-1">
+              <span className={`h-1.5 w-1.5 rounded-full ${['javascript', 'typescript', 'python', 'cpp'].includes(editorState.language) ? 'bg-emerald-400' : 'bg-muted-foreground'}`} />
+              {['javascript', 'typescript', 'python', 'cpp'].includes(editorState.language) ? 'Runnable' : 'Editor only'}
+            </span>
+          )}
+          <span>Ln {editorState.code.split('\n').length}</span>
+          <span className="font-mono uppercase tracking-wide">{editorState.language}</span>
         </div>
       </div>
     </div>
