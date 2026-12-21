@@ -1,4 +1,5 @@
 import type { Question } from '@/lib/types';
+import { javascriptUtilityQuestions } from './javascriptUtilityQuestions';
 import { lldQuestions } from './lldQuestions';
 import { reactInterviewQuestions } from './reactInterviewQuestions';
 
@@ -1334,6 +1335,7 @@ function debounce(fn, wait, immediate = false) {
     updatedAt: '2024-01-15T10:00:00Z',
   },
   ...lldQuestions,
+  ...javascriptUtilityQuestions,
 ];
 
 export const categories = [...new Set(sampleQuestions.map(q => q.category))];
