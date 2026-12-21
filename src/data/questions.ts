@@ -19,7 +19,11 @@ export const sampleQuestions: Question[] = [
 // Test cases
 console.log(reverseString("hello")); // "olleh"
 console.log(reverseString("world")); // "dlrow"
-console.log(reverseString("")); // ""`,
+console.log(reverseString("")); // ""
+
+function solution(input) {
+  return reverseString(input);
+}`,
     },
     solution: {
       javascript: `function reverseString(str) {
@@ -29,14 +33,18 @@ console.log(reverseString("")); // ""`,
 // Alternative using reduce
 function reverseString(str) {
   return str.split('').reduce((rev, char) => char + rev, '');
+}
+
+function solution(input) {
+  return reverseString(input);
 }`,
     },
     testCases: [
-      { id: '1', input: '"hello"', expectedOutput: '"olleh"', description: 'Basic string reversal' },
-      { id: '2', input: '"world"', expectedOutput: '"dlrow"', description: 'Another basic case' },
-      { id: '3', input: '""', expectedOutput: '""', description: 'Empty string' },
-      { id: '4', input: '"a"', expectedOutput: '"a"', description: 'Single character' },
-      { id: '5', input: '"racecar"', expectedOutput: '"racecar"', description: 'Palindrome' },
+      { id: '1', input: '"hello"', expectedOutput: 'olleh', description: 'Basic string reversal' },
+      { id: '2', input: '"world"', expectedOutput: 'dlrow', description: 'Another basic case' },
+      { id: '3', input: '""', expectedOutput: '', description: 'Empty string' },
+      { id: '4', input: '"a"', expectedOutput: 'a', description: 'Single character' },
+      { id: '5', input: '"racecar"', expectedOutput: 'racecar', description: 'Palindrome' },
     ],
     hints: [
       'Strings can be converted to arrays using split("")',
@@ -61,7 +69,11 @@ function reverseString(str) {
 // Test cases
 console.log(findMax([1, 5, 3, 9, 2])); // 9
 console.log(findMax([-5, -2, -10])); // -2
-console.log(findMax([42])); // 42`,
+console.log(findMax([42])); // 42
+
+function solution(input) {
+  return findMax(input);
+}`,
     },
     solution: {
       javascript: `function findMax(arr) {
@@ -73,6 +85,10 @@ console.log(findMax([42])); // 42`,
 function findMax(arr) {
   if (arr.length === 0) return undefined;
   return arr.reduce((max, num) => num > max ? num : max);
+}
+
+function solution(input) {
+  return findMax(input);
 }`,
     },
     testCases: [
@@ -106,7 +122,11 @@ function findMax(arr) {
 console.log(fibonacci(0)); // 0
 console.log(fibonacci(1)); // 1
 console.log(fibonacci(5)); // 5
-console.log(fibonacci(10)); // 55`,
+console.log(fibonacci(10)); // 55
+
+function solution(input) {
+  return fibonacci(input);
+}`,
     },
     solution: {
       javascript: `function fibonacci(n) {
@@ -124,6 +144,10 @@ function fibonacci(n, memo = {}) {
   if (n <= 1) return n;
   if (memo[n]) return memo[n];
   return memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo);
+}
+
+function solution(input) {
+  return fibonacci(input);
 }`,
     },
     testCases: [
@@ -1280,7 +1304,7 @@ export default ContentTabs;`,
   {
     id: 'js-4',
     title: 'Debounce Function',
-    description: 'Implement a debounce function that delays invoking a function until after wait milliseconds have elapsed since the last time it was invoked.',
+    description: 'Implement a trailing-edge debounce function. The provided solution(input) harness calls your debounce implementation with timed calls and checks its results.',
     difficulty: 'hard',
     category: 'JavaScript',
     tags: ['higher-order-functions', 'closures', 'async', 'performance'],
@@ -1289,41 +1313,82 @@ export default ContentTabs;`,
   // Your code here
 }
 
-// Test: debounced function should only call once after wait ms
-let count = 0;
-const debouncedFn = debounce(() => count++, 100);
-debouncedFn();
-debouncedFn();
-debouncedFn();
-// After 150ms, count should be 1`,
+async function solution(input) {
+  const { wait, calls, settleAfter } = input;
+  const results = [];
+  const receiver = { results };
+  const callback = function(...args) {
+    if (this !== receiver) {
+      results.push(['context lost']);
+      return;
+    }
+    results.push(args);
+  };
+  const debounced = debounce(callback, wait);
+
+  for (const call of calls) {
+    if (call.delay > 0) {
+      await new Promise((resolve) => setTimeout(resolve, call.delay));
+    }
+    debounced.apply(receiver, call.args);
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, settleAfter));
+  return JSON.stringify(results);
+}`,
     },
     solution: {
       javascript: `function debounce(fn, wait) {
   let timeoutId;
-  return function(...args) {
+  return function (...args) {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => fn.apply(this, args), wait);
   };
 }
 
-// With immediate option
-function debounce(fn, wait, immediate = false) {
-  let timeoutId;
-  return function(...args) {
-    const callNow = immediate && !timeoutId;
-    clearTimeout(timeoutId);
-    timeoutId = setTimeout(() => {
-      timeoutId = null;
-      if (!immediate) fn.apply(this, args);
-    }, wait);
-    if (callNow) fn.apply(this, args);
+async function solution(input) {
+  const { wait, calls, settleAfter } = input;
+  const results = [];
+  const receiver = { results };
+  const callback = function(...args) {
+    if (this !== receiver) {
+      results.push(['context lost']);
+      return;
+    }
+    results.push(args);
   };
+  const debounced = debounce(callback, wait);
+
+  for (const call of calls) {
+    if (call.delay > 0) {
+      await new Promise((resolve) => setTimeout(resolve, call.delay));
+    }
+    debounced.apply(receiver, call.args);
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, settleAfter));
+  return JSON.stringify(results);
 }`,
     },
     testCases: [
-      { id: '1', input: '', expectedOutput: '', description: 'Debounce delays execution' },
-      { id: '2', input: '', expectedOutput: '', description: 'Multiple calls within wait only execute once', isHidden: true },
-      { id: '3', input: '', expectedOutput: '', description: 'Arguments passed correctly', isHidden: true },
+      {
+        id: '1',
+        input: '{"wait":60,"settleAfter":80,"calls":[{"delay":0,"args":["first"]},{"delay":10,"args":["second"]},{"delay":10,"args":["latest"]}]}',
+        expectedOutput: '[["latest"]]',
+        description: 'Only the last rapid call runs after the wait',
+      },
+      {
+        id: '2',
+        input: '{"wait":40,"settleAfter":60,"calls":[{"delay":0,"args":["first"]},{"delay":90,"args":["second"]}]}',
+        expectedOutput: '[["first"],["second"]]',
+        description: 'Calls separated by the wait each run',
+      },
+      {
+        id: '3',
+        input: '{"wait":50,"settleAfter":70,"calls":[{"delay":0,"args":["old",1]},{"delay":10,"args":["latest",2]}]}',
+        expectedOutput: '[["latest",2]]',
+        description: 'The latest arguments and this context are preserved',
+      },
     ],
     hints: [
       'Use setTimeout and clearTimeout',
@@ -1346,7 +1411,7 @@ export function mergeSampleQuestions(existingQuestions: Question[]): Question[] 
   const retainedQuestions: Question[] = [];
 
   for (const question of existingQuestions) {
-    if ((question.category !== 'LLD' && question.category !== 'React') || question.isCustom) {
+    if ((question.category !== 'LLD' && question.category !== 'React' && question.category !== 'JavaScript') || question.isCustom) {
       retainedQuestions.push(question);
       continue;
     }

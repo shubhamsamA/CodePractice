@@ -266,7 +266,7 @@ export function QuestionDetail({ question }: QuestionDetailProps) {
         for (const tc of testCases) {
           try {
             const fn = new Function('input', `${code}\nreturn solution(input);`);
-            const actual = fn(JSON.parse(tc.input));
+            const actual = await fn(JSON.parse(tc.input));
             const testPassed = String(actual) === String(tc.expectedOutput);
             if (testPassed) passed++;
             results.push({ ...tc, actual: String(actual), passed: testPassed });

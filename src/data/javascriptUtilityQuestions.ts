@@ -25,14 +25,14 @@ export const javascriptUtilityQuestions: Question[] = [
     tags: ['variables', 'destructuring', 'basics'],
     starterCode: {
       javascript: `function solution(input) {
-  let { a, b } = JSON.parse(input);
+  let { a, b } = input;
   // Swap a and b without declaring a third variable.
   // Return the swapped pair as a JSON string.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  let { a, b } = JSON.parse(input);
+  let { a, b } = input;
   [a, b] = [b, a];
   return JSON.stringify([a, b]);
 }`,
@@ -50,18 +50,18 @@ export const javascriptUtilityQuestions: Question[] = [
   createJavaScriptQuestion({
     id: 'js-utility-2',
     title: 'Check whether a given value is an array',
-    description: 'Write solution(input) to parse a JSON value and return true if it is an array, or false otherwise.',
+    description: 'Write solution(input) to receive a parsed JSON value and return true if it is an array, or false otherwise.',
     difficulty: 'easy',
     tags: ['arrays', 'type-checking', 'basics'],
     starterCode: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   // Return whether value is an array.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   return Array.isArray(value);
 }`,
     },
@@ -79,18 +79,18 @@ export const javascriptUtilityQuestions: Question[] = [
   createJavaScriptQuestion({
     id: 'js-utility-3',
     title: 'Check whether a number is an integer',
-    description: 'Write solution(input) to parse a JSON value and return whether it is an integer number.',
+    description: 'Write solution(input) to receive a parsed JSON value and return whether it is an integer number.',
     difficulty: 'easy',
     tags: ['numbers', 'type-checking', 'basics'],
     starterCode: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   // Return whether value is an integer number.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   return Number.isInteger(value);
 }`,
     },
@@ -108,18 +108,20 @@ export const javascriptUtilityQuestions: Question[] = [
   createJavaScriptQuestion({
     id: 'js-utility-4',
     title: 'Identify the data type, including null and arrays',
-    description: 'Write solution(input) to return the data type of a JSON value. Return "null" for null and "array" for arrays instead of JavaScript typeof results. The literal input undefined represents the undefined value.',
+    description: 'Write solution(input) to return the data type of a JSON value. Return "null" for null and "array" for arrays instead of JavaScript typeof results. Use {"__type":"undefined"} to represent undefined.',
     difficulty: 'easy',
     tags: ['types', 'arrays', 'type-checking'],
     starterCode: {
       javascript: `function solution(input) {
-  const value = input === 'undefined' ? undefined : JSON.parse(input);
+  const value = input !== null && typeof input === 'object' && !Array.isArray(input) &&
+    input.__type === 'undefined' && Object.keys(input).length === 1 ? undefined : input;
   // Return a useful type name, handling null and arrays explicitly.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const value = input === 'undefined' ? undefined : JSON.parse(input);
+  const value = input !== null && typeof input === 'object' && !Array.isArray(input) &&
+    input.__type === 'undefined' && Object.keys(input).length === 1 ? undefined : input;
   if (value === null) return 'null';
   if (Array.isArray(value)) return 'array';
   return typeof value;
@@ -129,7 +131,7 @@ export const javascriptUtilityQuestions: Question[] = [
       { id: 'js-utility-4-1', input: 'null', expectedOutput: 'null', description: 'Null has its own type name' },
       { id: 'js-utility-4-2', input: '[1,2]', expectedOutput: 'array', description: 'An array has its own type name' },
       { id: 'js-utility-4-3', input: '{"name":"Ada"}', expectedOutput: 'object', description: 'A plain object' },
-      { id: 'js-utility-4-4', input: 'undefined', expectedOutput: 'undefined', description: 'The undefined value' },
+      { id: 'js-utility-4-4', input: '{"__type":"undefined"}', expectedOutput: 'undefined', description: 'The undefined value marker' },
     ],
     hints: [
       'Check for null before using typeof because typeof null is "object".',
@@ -144,7 +146,7 @@ export const javascriptUtilityQuestions: Question[] = [
     tags: ['arrays', 'types', 'counting'],
     starterCode: {
       javascript: `function solution(input) {
-  const values = JSON.parse(input);
+  const values = input;
   const counts = {};
   // Count each value type, including the undefined marker.
   // Return the counts as a JSON string.
@@ -152,7 +154,7 @@ export const javascriptUtilityQuestions: Question[] = [
     },
     solution: {
       javascript: `function solution(input) {
-  const values = JSON.parse(input);
+  const values = input;
   const counts = {};
 
   for (const value of values) {
@@ -199,14 +201,14 @@ export const javascriptUtilityQuestions: Question[] = [
     tags: ['arrays', 'filter', 'nullish-values'],
     starterCode: {
       javascript: `function solution(input) {
-  const values = JSON.parse(input);
+  const values = input;
   // Keep every value except null and the undefined marker.
   // Return the filtered array as a JSON string.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const values = JSON.parse(input);
+  const values = input;
   const isUndefinedMarker = (value) =>
     value !== null &&
     typeof value === 'object' &&
@@ -242,13 +244,13 @@ export const javascriptUtilityQuestions: Question[] = [
     tags: ['objects', 'type-checking', 'basics'],
     starterCode: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   // Return whether value is an empty plain object.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   return value !== null &&
     typeof value === 'object' &&
     !Array.isArray(value) &&
@@ -274,13 +276,13 @@ export const javascriptUtilityQuestions: Question[] = [
     tags: ['objects', 'copying', 'spread-operator'],
     starterCode: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   // Create a shallow copy and return it as a JSON string.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   const copy = { ...value };
   return JSON.stringify(copy);
 }`,
@@ -303,19 +305,19 @@ export const javascriptUtilityQuestions: Question[] = [
   createJavaScriptQuestion({
     id: 'js-utility-9',
     title: 'Deep clone a nested plain object',
-    description: 'Write solution(input) to recursively clone a JSON value containing nested plain objects and arrays. Return the clone as a JSON string.',
+    description: 'Write solution(input) to recursively clone a parsed JSON value containing nested plain objects and arrays. Return the clone as a JSON string.',
     difficulty: 'medium',
     tags: ['objects', 'recursion', 'arrays'],
     starterCode: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   // Recursively clone nested objects and arrays.
   // Return the clone as a JSON string.
 }`,
     },
     solution: {
       javascript: `function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
 
   function deepClone(current) {
     if (Array.isArray(current)) {
@@ -361,7 +363,7 @@ export const javascriptUtilityQuestions: Question[] = [
 }
 
 function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   deepFreeze(value);
   // Return whether the full object tree is frozen.
 }`,
@@ -383,7 +385,7 @@ function isDeeplyFrozen(value) {
 }
 
 function solution(input) {
-  const value = JSON.parse(input);
+  const value = input;
   deepFreeze(value);
   return isDeeplyFrozen(value);
 }`,
