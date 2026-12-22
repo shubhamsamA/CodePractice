@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { cn } from '@/lib/utils/cn';
@@ -10,17 +11,19 @@ interface MainLayoutProps {
 }
 
 export function MainLayout({ children }: MainLayoutProps) {
+  const pathname = usePathname();
+  const isQuestionPage = pathname.startsWith('/practice/');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const toggleSidebar = () => setSidebarOpen((open) => !open);
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1024px)');
-    const updateSidebar = () => setSidebarOpen(desktop.matches);
+    const updateSidebar = () => setSidebarOpen(desktop.matches && !isQuestionPage);
 
     updateSidebar();
     desktop.addEventListener('change', updateSidebar);
     return () => desktop.removeEventListener('change', updateSidebar);
-  }, []);
+  }, [isQuestionPage]);
 
   return (
     <div className="min-h-screen bg-background flex">

@@ -594,7 +594,7 @@ export function QuestionDetail({ question }: QuestionDetailProps) {
               <span>{question.category}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{question.title}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{question.title}</h1>
               <Badge variant="outline" className="gap-1 rounded-full border-primary bg-primary px-2.5 text-primary-foreground">
                 <DifficultyIcon className="h-3 w-3" />
                 {difficultyInfo.label}
@@ -684,7 +684,7 @@ export function QuestionDetail({ question }: QuestionDetailProps) {
             (isDesignQuestion || question.apiResponses?.length) && 'max-h-64 sm:max-h-64'
           )}>
             {activeTab === 'description' && (
-              <div className="prose prose-sm max-w-none text-sm">
+              <div className="prose max-w-none text-base leading-7">
                 <p>{question.description}</p>
                 {question.apiResponses && question.apiResponses.length > 0 && (
                   <section className="mt-3 space-y-3 not-prose">
@@ -719,13 +719,13 @@ export function QuestionDetail({ question }: QuestionDetailProps) {
                     {question.problemStatement && (
                       <section className="mt-3 space-y-1 border-t border-border pt-3">
                         <h2 className="text-xs font-semibold">Problem statement</h2>
-                        <p className="whitespace-pre-line text-xs leading-5 text-muted-foreground">{question.problemStatement}</p>
+                        <p className="whitespace-pre-line text-sm leading-6 text-muted-foreground">{question.problemStatement}</p>
                       </section>
                     )}
                     {question.assumptions && question.assumptions.length > 0 && (
                       <section className="mt-3 space-y-1">
                         <h2 className="text-xs font-semibold">Assumptions</h2>
-                        <ul className="list-disc space-y-1 pl-4 text-xs leading-5 text-muted-foreground">
+                        <ul className="list-disc space-y-1 pl-4 text-sm leading-6 text-muted-foreground">
                           {question.assumptions.map((assumption) => <li key={assumption}>{assumption}</li>)}
                         </ul>
                       </section>
